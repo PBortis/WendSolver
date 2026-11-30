@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" width="680" height="440" role="img" aria-labelledby="t d">
+<style>
+  .viz { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+         --s1:#257de0; --s2:#f47230; --s3:#00b894;
+         font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    .viz { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+           --s1:#338ced; --s2:#e76624; --s3:#00a888; }
+  }
+  .bg { fill: var(--surface); }
+  .title { fill: var(--ink); font-size: 17px; font-weight: 600; }
+  .sub, .tick, .axis-title, .legend { fill: var(--ink2); font-size: 12px; }
+  .tick { font-variant-numeric: tabular-nums; }
+  .label { fill: var(--ink); font-size: 12px; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+  .ideal { stroke: var(--axis); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+  .line { stroke-width: 2; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  .mark { stroke: var(--surface); stroke-width: 2; }
+  .s1 { stroke: var(--s1); } .f1 { fill: var(--s1); }
+  .s2 { stroke: var(--s2); } .f2 { fill: var(--s2); }
+  .s3 { stroke: var(--s3); } .f3 { fill: var(--s3); }
+  .hit { fill: transparent; }
+  .pt:hover .mark { stroke: var(--ink); }
+</style>
+<title id="t">Work stealing speedup</title>
+<desc id="d">Speedup over the sequential version for 1 to 12 threads, one line per dataset. The numbers are listed in speedup.md.</desc>
+<g class="viz">
+<rect class="bg" width="680" height="440"/>
+<text class="title" x="56" y="26">Work stealing speedup</text>
+<text class="sub" x="56" y="45">Median of 3 runs. Speedup = sequential time ÷ parallel time.</text>
+<line class="line s1" x1="56" y1="68" x2="78" y2="68"/>
+<circle class="mark f1" cx="67.0" cy="68.0" r="4.5"/><text class="legend" x="84" y="72">small (2000 boards, 6x6-8x8)</text>
+<line class="line s2" x1="271.20000000000005" y1="68" x2="293.20000000000005" y2="68"/>
+<rect class="mark f2" x="277.7" y="63.5" width="9" height="9" rx="1.5"/><text class="legend" x="299.20000000000005" y="72">mixed (60 boards, 6x6-10x10)</text>
+<line class="line s3" x1="486.4000000000001" y1="68" x2="508.4000000000001" y2="68"/>
+<path class="mark f3" d="M497.4 62.5 L502.9 72.5 L491.9 72.5 Z"/><text class="legend" x="514.4000000000001" y="72">large (4 hard 10x10 boards)</text>
+<line class="axis" x1="56" y1="388.0" x2="530" y2="388.0"/>
+<text class="tick" x="48" y="392.0" text-anchor="end">0×</text>
+<line class="grid" x1="56" y1="338.7" x2="530" y2="338.7"/>
+<text class="tick" x="48" y="342.7" text-anchor="end">1×</text>
+<line class="grid" x1="56" y1="289.3" x2="530" y2="289.3"/>
+<text class="tick" x="48" y="293.3" text-anchor="end">2×</text>
+<line class="grid" x1="56" y1="240.0" x2="530" y2="240.0"/>
+<text class="tick" x="48" y="244.0" text-anchor="end">3×</text>
+<line class="grid" x1="56" y1="190.7" x2="530" y2="190.7"/>
+<text class="tick" x="48" y="194.7" text-anchor="end">4×</text>
+<line class="grid" x1="56" y1="141.3" x2="530" y2="141.3"/>
+<text class="tick" x="48" y="145.3" text-anchor="end">5×</text>
+<line class="grid" x1="56" y1="92.0" x2="530" y2="92.0"/>
+<text class="tick" x="48" y="96.0" text-anchor="end">6×</text>
+<line class="axis" x1="56.0" y1="388" x2="56.0" y2="393"/>
+<text class="tick" x="56.0" y="407" text-anchor="middle">1</text>
+<line class="axis" x1="99.1" y1="388" x2="99.1" y2="393"/>
+<text class="tick" x="99.1" y="407" text-anchor="middle">2</text>
+<line class="axis" x1="185.3" y1="388" x2="185.3" y2="393"/>
+<text class="tick" x="185.3" y="407" text-anchor="middle">4</text>
+<line class="axis" x1="271.5" y1="388" x2="271.5" y2="393"/>
+<text class="tick" x="271.5" y="407" text-anchor="middle">6</text>
+<line class="axis" x1="357.6" y1="388" x2="357.6" y2="393"/>
+<text class="tick" x="357.6" y="407" text-anchor="middle">8</text>
+<line class="axis" x1="530.0" y1="388" x2="530.0" y2="393"/>
+<text class="tick" x="530.0" y="407" text-anchor="middle">12</text>
+<text class="axis-title" x="293" y="430" text-anchor="middle">Threads</text>
+<line class="ideal" x1="56.0" y1="338.7" x2="271.5" y2="92.0"/>
+<text class="legend" x="277.5" y="96.0">ideal</text>
+<path class="line s1" d="M56.0 338.7 L99.1 292.1 L185.3 210.3 L271.5 179.7 L357.6 150.0 L530.0 152.5"/>
+<g class="pt"><title>small, sequential: 1× (baseline)</title><circle class="hit" cx="56.0" cy="338.7" r="12"/><circle class="mark f1" cx="56.0" cy="338.7" r="4.5"/></g>
+<g class="pt"><title>small, 2 threads: 1.94× speedup</title><circle class="hit" cx="99.1" cy="292.1" r="12"/><circle class="mark f1" cx="99.1" cy="292.1" r="4.5"/></g>
+<g class="pt"><title>small, 4 threads: 3.60× speedup</title><circle class="hit" cx="185.3" cy="210.3" r="12"/><circle class="mark f1" cx="185.3" cy="210.3" r="4.5"/></g>
+<g class="pt"><title>small, 6 threads: 4.22× speedup</title><circle class="hit" cx="271.5" cy="179.7" r="12"/><circle class="mark f1" cx="271.5" cy="179.7" r="4.5"/></g>
+<g class="pt"><title>small, 8 threads: 4.83× speedup</title><circle class="hit" cx="357.6" cy="150.0" r="12"/><circle class="mark f1" cx="357.6" cy="150.0" r="4.5"/></g>
+<g class="pt"><title>small, 12 threads: 4.77× speedup</title><circle class="hit" cx="530.0" cy="152.5" r="12"/><circle class="mark f1" cx="530.0" cy="152.5" r="4.5"/></g>
+<path class="line s2" d="M56.0 338.7 L99.1 297.6 L185.3 214.2 L271.5 186.2 L357.6 166.7 L530.0 187.1"/>
+<g class="pt"><title>mixed, sequential: 1× (baseline)</title><circle class="hit" cx="56.0" cy="338.7" r="12"/><rect class="mark f2" x="51.5" y="334.2" width="9" height="9" rx="1.5"/></g>
+<g class="pt"><title>mixed, 2 threads: 1.83× speedup</title><circle class="hit" cx="99.1" cy="297.6" r="12"/><rect class="mark f2" x="94.6" y="293.1" width="9" height="9" rx="1.5"/></g>
+<g class="pt"><title>mixed, 4 threads: 3.52× speedup</title><circle class="hit" cx="185.3" cy="214.2" r="12"/><rect class="mark f2" x="180.8" y="209.7" width="9" height="9" rx="1.5"/></g>
+<g class="pt"><title>mixed, 6 threads: 4.09× speedup</title><circle class="hit" cx="271.5" cy="186.2" r="12"/><rect class="mark f2" x="267.0" y="181.7" width="9" height="9" rx="1.5"/></g>
+<g class="pt"><title>mixed, 8 threads: 4.48× speedup</title><circle class="hit" cx="357.6" cy="166.7" r="12"/><rect class="mark f2" x="353.1" y="162.2" width="9" height="9" rx="1.5"/></g>
+<g class="pt"><title>mixed, 12 threads: 4.07× speedup</title><circle class="hit" cx="530.0" cy="187.1" r="12"/><rect class="mark f2" x="525.5" y="182.6" width="9" height="9" rx="1.5"/></g>
+<path class="line s3" d="M56.0 338.7 L99.1 289.9 L185.3 211.0 L271.5 186.6 L357.6 165.0 L530.0 160.0"/>
+<g class="pt"><title>large, sequential: 1× (baseline)</title><circle class="hit" cx="56.0" cy="338.7" r="12"/><path class="mark f3" d="M56.0 333.2 L61.5 343.2 L50.5 343.2 Z"/></g>
+<g class="pt"><title>large, 2 threads: 1.99× speedup</title><circle class="hit" cx="99.1" cy="289.9" r="12"/><path class="mark f3" d="M99.1 284.4 L104.6 294.4 L93.6 294.4 Z"/></g>
+<g class="pt"><title>large, 4 threads: 3.59× speedup</title><circle class="hit" cx="185.3" cy="211.0" r="12"/><path class="mark f3" d="M185.3 205.5 L190.8 215.5 L179.8 215.5 Z"/></g>
+<g class="pt"><title>large, 6 threads: 4.08× speedup</title><circle class="hit" cx="271.5" cy="186.6" r="12"/><path class="mark f3" d="M271.5 181.1 L277.0 191.1 L266.0 191.1 Z"/></g>
+<g class="pt"><title>large, 8 threads: 4.52× speedup</title><circle class="hit" cx="357.6" cy="165.0" r="12"/><path class="mark f3" d="M357.6 159.5 L363.1 169.5 L352.1 169.5 Z"/></g>
+<g class="pt"><title>large, 12 threads: 4.62× speedup</title><circle class="hit" cx="530.0" cy="160.0" r="12"/><path class="mark f3" d="M530.0 154.5 L535.5 164.5 L524.5 164.5 Z"/></g>
+<text class="label" x="542.0" y="156.5">small 4.8×</text>
+<text class="label" x="542.0" y="171.5">large 4.6×</text>
+<text class="label" x="542.0" y="191.1">mixed 4.1×</text>
+</g>
+</svg>
